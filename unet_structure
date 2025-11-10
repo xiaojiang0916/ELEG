@@ -1,0 +1,77 @@
+digraph UNet {
+	fontsize=12 rankdir=LR
+	I [label="Input: 256x256x3"]
+	E1a [label="Conv 3x3
+64"]
+	E1b [label="Conv 3x3
+64"]
+	P1 [label="MaxPool 2x2"]
+	I -> E1a
+	E1a -> E1b
+	E1b -> P1
+	E2a [label="Conv 3x3
+128"]
+	E2b [label="Conv 3x3
+128"]
+	P2 [label="MaxPool 2x2"]
+	P1 -> E2a
+	E2a -> E2b
+	E2b -> P2
+	E3a [label="Conv 3x3
+256"]
+	E3b [label="Conv 3x3
+256"]
+	P3 [label="MaxPool 2x2"]
+	P2 -> E3a
+	E3a -> E3b
+	E3b -> P3
+	E4a [label="Conv 3x3
+512"]
+	E4b [label="Conv 3x3
+512"]
+	P4 [label="MaxPool 2x2"]
+	P3 -> E4a
+	E4a -> E4b
+	E4b -> P4
+	B [label="Bottleneck: Conv 3x3
+1024"]
+	P4 -> B
+	U4 [label="UpConv 2x2
+512"]
+	Con4 [label="Concat 4"]
+	D4 [label="Conv 3x3
+512"]
+	B -> U4
+	U4 -> Con4
+	Con4 -> D4
+	E4a -> Con4 [style=dashed]
+	U3 [label="UpConv 2x2
+256"]
+	Con3 [label="Concat 3"]
+	D3 [label="Conv 3x3
+256"]
+	D4 -> U3
+	U3 -> Con3
+	Con3 -> D3
+	E3a -> Con3 [style=dashed]
+	U2 [label="UpConv 2x2
+128"]
+	Con2 [label="Concat 2"]
+	D2 [label="Conv 3x3
+128"]
+	D3 -> U2
+	U2 -> Con2
+	Con2 -> D2
+	E2a -> Con2 [style=dashed]
+	U1 [label="UpConv 2x2
+64"]
+	Con1 [label="Concat 1"]
+	D1 [label="Conv 3x3
+64"]
+	D2 -> U1
+	U1 -> Con1
+	Con1 -> D1
+	E1a -> Con1 [style=dashed]
+	O [label="Output: 1x1 Conv"]
+	D1 -> O
+}

@@ -1,0 +1,38 @@
+digraph UNet_U {
+	fontsize=12 rankdir=TB
+	I [label="Input: 256x256x3"]
+	E1 [label="Conv 3x3
+64"]
+	I -> E1
+	E2 [label="Conv 3x3
+128"]
+	E1 -> E2
+	E3 [label="Conv 3x3
+256"]
+	E2 -> E3
+	E4 [label="Conv 3x3
+512"]
+	E3 -> E4
+	B [label="Bottleneck
+Conv 3x3
+1024"]
+	E4 -> B
+	D4 [label="Dec 3x3
+512"]
+	B -> D4
+	D3 [label="Dec 3x3
+256"]
+	D4 -> D3
+	D2 [label="Dec 3x3
+128"]
+	D3 -> D2
+	D1 [label="Dec 3x3
+64"]
+	D2 -> D1
+	O [label="Output: 1x1 Conv"]
+	D1 -> O
+	E1 -> D1 [style=dashed]
+	E2 -> D2 [style=dashed]
+	E3 -> D3 [style=dashed]
+	E4 -> D4 [style=dashed]
+}
